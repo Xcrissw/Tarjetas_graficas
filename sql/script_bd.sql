@@ -26,7 +26,8 @@ FLUSH PRIVILEGES;
 -- jerarquias de herencia simples (single table inheritance); se documenta
 -- en el MER adjunto (MER.md).
 -- ---------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS tarjetas_graficas (
+DROP TABLE IF EXISTS tarjetas_graficas;
+      CREATE TABLE IF NOT EXISTS tarjetas_graficas (
     id                 INT AUTO_INCREMENT PRIMARY KEY,
     tipo               VARCHAR(20)     NOT NULL,              -- 'GAMER' | 'PROFESIONAL' | 'COMPACTA'
     marca              VARCHAR(50)     NOT NULL,
