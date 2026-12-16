@@ -145,6 +145,10 @@ public class FormularioController {
         if (memoriaGb <= 0) throw new IllegalArgumentException("La memoria debe ser mayor a 0.");
         if (precioBase < 0) throw new IllegalArgumentException("El precio no puede ser negativo.");
         if (stock < 0) throw new IllegalArgumentException("El stock no puede ser negativo.");
+        if (TIPO_COMPACTA.equals(cbTipo.getValue())
+                && parseEnteroOpcional(txtConsumoWatts.getText()) > 75) {
+            throw new IllegalArgumentException("Una tarjeta compacta no puede consumir mas de 75 W.");
+        }
 
         String tipo = cbTipo.getValue();
         return switch (tipo) {
