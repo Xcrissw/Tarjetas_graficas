@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controlador.MainController" prefWidth="820" prefHeight="520">
+    <top>
+        <VBox spacing="4" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="12" right="12" bottom="4" left="12"/>
+            </padding>
+            <Label text="Catalogo de Tarjetas Graficas" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblResumen" text="Cargando..." style="-fx-text-fill: #555555;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tablaTarjetas" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                <TableColumn fx:id="colMarca" text="Marca" prefWidth="90"/>
+                <TableColumn fx:id="colModelo" text="Modelo" prefWidth="150"/>
+                <TableColumn fx:id="colMemoria" text="Memoria (GB)" prefWidth="100"/>
+                <TableColumn fx:id="colPrecio" text="Precio final" prefWidth="100"/>
+                <TableColumn fx:id="colStock" text="Stock" prefWidth="70"/>
+                <TableColumn fx:id="colFuente" text="Fuente recomendada" prefWidth="140"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="10" right="12" bottom="12" left="12"/>
+            </padding>
+            <Button text="Agregar" onAction="#onAgregar"/>
+            <Button text="Editar" onAction="#onEditar"/>
+            <Button text="Eliminar" onAction="#onEliminar"/>
+            <Button text="Refrescar" onAction="#onRefrescar"/>
+        </HBox>
+    </bottom>
+</BorderPane>
